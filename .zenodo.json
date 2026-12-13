@@ -1,0 +1,20 @@
+{
+  "title": "A bijective proof for marked permutation factorizations",
+  "description": "Independent preprint and reproducibility archive. This work gives a constructive correspondence swapping the two prescribed cycle types of supported permutation factors while preserving their product, union and intersection. It answers Karp–Purbhoo, Problem 5.24 in arXiv:2309.04645v2, p. 67 (JAMS source in press, DOI 10.1090/jams/1087). It does not claim an efficient algorithm. The archive includes LaTeX, PDF, Lean 4 proof and exact Python reproduction; the mathematical content is unchanged from the initial GitHub release.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "version": "1.0.1",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "keywords": [
+    "permutations",
+    "bijective proof",
+    "Lean 4",
+    "reproducibility"
+  ]
+}
