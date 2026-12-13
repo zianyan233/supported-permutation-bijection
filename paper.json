@@ -1,0 +1,28 @@
+{
+  "title": "A bijective proof for marked permutation factorizations",
+  "status": "preprint",
+  "date": "2026-12-13",
+  "version": "1.0.1",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "zenodoDoi": "10.5281/zenodo.25151743",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "MIT",
+  "problemSources": [
+    {
+      "label": "Karp–Purbhoo, Problem 5.24 (arXiv v2, p. 67)",
+      "url": "https://arxiv.org/pdf/2309.04645v2#page=67"
+    },
+    {
+      "label": "Source article: Journal of the American Mathematical Society, in press",
+      "url": "https://doi.org/10.1090/jams/1087"
+    }
+  ],
+  "verification": "The Lean 4 theorem checks the equivalence of the marked factorization sets. The reference map and its full-fiber search are separate; the claim does not require an efficient algorithm.",
+  "aiDisclosure": "AI assistance was used in developing the argument, manuscript, formal proof and computational checks."
+}
