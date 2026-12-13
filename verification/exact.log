@@ -1,0 +1,9 @@
+0 objects 1 cover 1 {}
+1 objects 4 cover 3 {}
+2 objects 25 cover 18 {}
+3 objects 256 cover 192 {'lines': 116, 'local_moves': 288, 'components': 29, 'max_vertices': 2, 'max_copies': 2, 'higher': 28}
+4 objects 4225 cover 3336 {'lines': 4348, 'local_moves': 12448, 'components': 1087, 'max_vertices': 2, 'max_copies': 2, 'higher': 1596, 'involution': 208}
+((1, 2, 3, 0, 4), 15) ((0, 1, 4, 3, 2), 29) (((0, 1, 2, 4, 3), 29), ((1, 2, 3, 0, 4), 15)) {'lines': 4372, 'local_moves': 12496, 'components': 1088, 'max_vertices': 2, 'max_copies': 2, 'higher': 1596, 'involution': 208, 'joins': 20}
+((0, 2, 1, 4, 3), 30) ((1, 2, 0, 3, 4), 15) (((2, 0, 1, 3, 4), 15), ((0, 2, 1, 4, 3), 30)) {'lines': 4372, 'local_moves': 12496, 'components': 1088, 'max_vertices': 2, 'max_copies': 2, 'higher': 1596, 'involution': 208, 'joins': 20}
+((1, 2, 3, 0, 4, 5), 15) ((0, 4, 2, 5, 3, 1), 62) (((1, 5, 0, 3, 4, 2), 47), ((0, 4, 3, 1, 2, 5), 30)) {'lines': 4808, 'local_moves': 13704, 'components': 1094, 'max_vertices': 6, 'max_copies': 4, 'higher': 1684, 'involution': 244, 'joins': 392}
+((3, 1, 4, 2, 0, 5), 31) ((1, 0, 5, 3, 4, 2), 55) (((1, 0, 2, 3, 5, 4), 55), ((0, 3, 4, 2, 1, 5), 31)) {'lines': 8064, 'local_moves': 21120, 'components': 1120, 'max_vertices': 6, 'max_copies': 4, 'higher': 1792, 'involution': 244, 'joins': 3444}

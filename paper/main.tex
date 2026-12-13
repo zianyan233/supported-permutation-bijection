@@ -1,0 +1,524 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,microtype,xcolor,hyperref}
+\geometry{a4paper,left=28mm,right=28mm,top=23mm,bottom=25mm}
+\definecolor{ink}{HTML}{1B4B6B}
+\hypersetup{colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={A bijective proof for marked permutation factorizations},
+pdfauthor={Yuanhongde Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Sn}{S_n}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Fac}{\operatorname{Fac}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\act}[1]{\mathcal A(#1)}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\one}[1]{\mathbf1_{\{#1\}}}
+\newcommand{\setn}{[n]}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\title{\vspace{-2em}\bfseries A bijective proof for marked\\permutation factorizations}
+\author{Yuanhongde Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Karp and Purbhoo asked for a bijective proof that one may exchange two
+prescribed cycle types in a factorization of a permutation while keeping the
+intersection of the declared supports fixed. We construct such a bijection.
+We switch a marked transposition past a single factor, then extract
+Jucys--Murphy rows from the leading choices of the marks. Integer elimination
+on a matrix independent of the factorization sets gives a bijection of
+labelled copies. A matching using only edges of this bijection removes the
+labels. This construction does not assume the known cardinality identity.
+It preserves both the union and the intersection, including when the union
+is smaller than the alphabet.
+\end{abstract}
+
+\section{What the bijection must preserve}
+
+Let $\setn=\{1,\ldots,n\}$ and multiply permutations right to left. A
+\emph{supported permutation} $\sigma_X$ is a permutation $\sigma\in\Sn$
+with a specified set $X\subseteq\setn$ such that $\sigma$ fixes each
+point outside $X$. Fixed points inside $X$ are allowed. In the partition
+$\cyc(\sigma_X)$ of $|X|$ they contribute parts equal to one.
+
+Fix $\theta\in\Sn$, $Z\subseteq\setn$, and partitions $\lambda,\mu$.
+Write $\Fac_{\theta,Z}(\lambda,\mu)$ for the pairs $(\sigma_X,\pi_Y)$ with
+\[
+ \sigma\pi=\theta,\qquad X\cup Y=\setn,\qquad X\cap Y=Z,\qquad
+ (\cyc(\sigma_X),\cyc(\pi_Y))=(\lambda,\mu).
+\]
+The cardinality identity for these sets is Theorem~5.23 of
+Karp--Purbhoo~\cite{KP}. Their Problem~5.24 asks for a bijective proof.
+The sign information in the earlier switch of
+Purbhoo~\cite[Proposition~5.3]{Pur}, used for the auxiliary relation
+(3.5) in \cite{KP}, is not the same requirement as prescribing \emph{both}
+partitions.
+
+\begin{theorem}\label{thm:main}
+There is a finite procedure, with a specified inverse, giving a bijection
+\[
+   \Fac_{\theta,Z}(\lambda,\mu)\longrightarrow
+   \Fac_{\theta,Z}(\mu,\lambda).
+\]
+It also works if the full-union condition on both sides is replaced by
+$X\cup Y=U$ for any prescribed $U\subseteq\setn$.
+\end{theorem}
+
+The ordinary Hurwitz move does not suffice. Take $\sigma=(1\,2)$ on
+$X=\{1,2,3\}$ and $\pi=(2\,3\,4)$ on $Y=\{2,3,4\}$. The move to
+$((\sigma\pi\sigma^{-1})_{\sigma Y},\sigma_X)$ preserves the product
+$(1\,2\,3\,4)$ but changes the intersection from $\{2,3\}$ to $\{1,3\}$.
+A valid image is $((1\,2\,3)_X,(3\,4)_Y)$: the declared fixed point has
+changed from $3$ in the first factor to $2$ in the second. We return to
+this example in Section~\ref{sec:example}.
+
+Our construction uses algebra to assemble bijections, not to count the
+two sets and match equal ranks. The only integer elimination involves
+permutations of $\setn$ and auxiliary positions. We impose a fixed total
+order on the alphabet to make choices; we make no claim of equivariance,
+locality, or computational efficiency.
+
+\section{Signed objects and alternating paths}
+
+For $D\subseteq\setn$ write $z_D=\prod_{k\in D}z_k$ and
+$\overline D=\setn\setminus D$. Give every supported pair the monomial
+$z_{\overline X}z_{\overline Y}$. Specialize
+\[
+ z_k=t^{c_k},\qquad c_k=3^{k-1},\qquad
+ q=\sum_{k\notin X}c_k+\sum_{k\notin Y}c_k .
+\]
+The ternary digits of $q$ are $0$ on $X\cap Y$, $1$ on $X\triangle Y$
+and $2$ off $X\cup Y$. Thus $q$ determines the two marked sets exactly,
+and $0\le q\le 3^n-1$.
+
+Let $\act{g,q}$ be the signed set of pairs with product $g$ and exponent
+$q$. A positive object has types $(\lambda,\mu)$; a negative one has
+types $(\mu,\lambda)$. Keep the sign tag even when $\lambda=\mu$.
+A pairing of a signed set is a sign-reversing involution. We will pair
+$\act{g,q}$ by descending induction on $q$ simultaneously for all $g$.
+We use the following form of the involution principle~\cite{GM}.
+
+\begin{lemma}[Splicing]\label{lem:splice}
+Suppose a finite signed set has a pairing $F$, and the complement of a
+subset $A$ has another pairing $G$. Then the two pairings determine a
+pairing of $A$.
+\end{lemma}
+\begin{proof}
+Draw the two colors of edges, allowing parallel edges. The points of $A$
+have degree one, and every other vertex has one edge of each color.
+Starting at a point of $A$, follow $F$ and alternate until reaching $A$
+again. Its component is a path, not a cycle, and the last edge has color
+$F$. Its length is odd. The other endpoint has opposite sign, and starting
+there traverses the same path in reverse.
+\end{proof}
+
+One pairing is already available across inverse products:
+\begin{equation}\label{eq:mirror}
+   (\sigma_X,\pi_Y)\longmapsto ((\pi\inv)_Y,(\sigma\inv)_X),
+   \qquad \act{g,q}\longleftrightarrow\act{g\inv,q},
+\end{equation}
+where the tag is reversed. This resolves $g=g\inv$, including all cases
+$n\le1$. For each other inverse pair let $v$ be its smaller element in
+lexicographic order of images. Orient occurrences to $v$ using
+\eqref{eq:mirror} if necessary. Write $\eta(g)=1$ for $g=v$, and
+$\eta(g)=-1$ for $g=v\inv$. Multiplying the external sign of the occurrence
+by $\eta(g)$ compensates for the change of object sign.
+
+\section{A switch about one supported factor}
+
+We first work with independent variables. For a position $i$ introduce
+the formal labelled sum
+\[
+ B_i=\sum_{j\ne i} (i\,j)\prod_{k\ne i,j}(z_i-z_k).
+\]
+A term specifies $j$ and either $z_i$ or $-z_k$ for every remaining $k$.
+Equal monomials with different labels are kept distinct. For a partition
+$\nu$, write $E_\nu$ for the supported permutations of type $\nu$, each
+with its weight $z_{\overline X}$. The following lemma concerns individual
+terms, not just coefficients.
+
+\begin{lemma}\label{lem:local}
+The labelled terms of $B_i E_\nu-E_\nu B_i$ have a pairing preserving
+the resulting permutation and the entire monomial.
+\end{lemma}
+\begin{proof}
+Write $s=(i\,j)$. Normalize the product to $s\sigma$. On the left use
+the input factor $\sigma_X$. On the right, if the input was $\rho_U$,
+put $\sigma=s\rho s$ and $X=sU$, so $\rho s=s\sigma$.
+The support weight is $z_{\overline X}$ on the left and
+$z_{\overline{sX}}$ on the right. Denormalize after each switch.
+
+If $i,j$ are both in $X$ or both outside $X$, change sides without changing
+the normalized data or any binomial choices. Since $sX=X$, this reverses
+the sign and preserves everything required.
+
+Otherwise set $D=X\cup\{i,j\}$ and $\omega=s\sigma$. This permutation
+fixes the complement of $D$ and moves $i$. There are two cases:
+\[
+\begin{array}{c|c|c|c|c}
+ \text{case}& X & j & \text{left, extra term} & \text{right, extra term}\\ \hline
+ + & D\setminus\{i\} & \omega(i)       & z_i & -z_j\\
+ - & D\setminus\{j\} & \omega^{-1}(i) & z_j & -z_i
+\end{array}
+\]
+The last two columns give the signed factor in addition to
+$z_{\overline D}$ and the binomials indexed by $k\ne i,j$. The values
+of $j$ follow respectively from $\sigma(i)=i$ and $\sigma(j)=j$.
+
+Conversely, from $\omega,D$ and the case we recover $j,X$ as displayed
+and $\sigma=(i\,j)\omega$. It fixes the omitted letter, as required.
+The two possible supported permutations have the same type: write
+$a=\omega(i)$, $b=\omega^{-1}(i)$, $s_a=(i\,a)$, $s_b=(i\,b)$. Then
+$\omega s_b=s_a\omega$, and hence
+\[
+ s_b(s_a\omega)s_b=s_b\omega,\qquad
+ s_b(D\setminus\{i\})=D\setminus\{b\}.
+\]
+This also covers $a=b$.
+
+The table identifies the remaining data with a choice in every binomial
+of $z_{\overline D}\prod_{k\ne i}(z_i-z_k)$, multiplied by the case
+sign. Keep all of those choices and change just the case. The choice at
+the new $j$ specifies the new side by the table; all other choices are
+the new explicit binomial labels. This is an involution with the asserted
+properties.
+\end{proof}
+
+For a pair of types in either order, insert $B_i$ before, between or
+after the factors. In the middle retain two copies, corresponding to
+which adjacent factor is selected. For example, for types $\lambda,\mu$
+the two families are
+\[
+ (B_i E_\lambda-E_\lambda B_i)E_\mu,\qquad
+ E_\lambda(B_i E_\mu-E_\mu B_i).
+\]
+Multiply the signs by the object tag. Apply Lemma~\ref{lem:local} in
+each family and use the identical middle copies as the second pairing:
+they have opposite signs. Lemma~\ref{lem:splice} pairs the two outside
+positions taken together, preserving total product and monomial.
+The exposed sign is the product of the object tag, the binomial sign,
+and $+1$ for before or $-1$ for after. Two partners need not be at
+opposite positions.
+
+\section{A universal family of labels}\label{sec:labels}
+
+We now specify a finite matrix depending only on $n$. Let $V$ consist of
+the chosen representatives of pairs $\{g,g^{-1}\}$ with $g\ne g^{-1}$.
+For every $i\ge2$ and $h\in\Sn$ make a row $r=(i,h)$ of signed labels,
+with the following two entries for each $j<i$:
+\[
+\begin{array}{c|c|c}
+ \text{position}&g&\text{sign before orientation}\\ \hline
+ \text{before} & (i\,j)h & +1\\
+ \text{after} & h(i\,j) & -1 .
+\end{array}
+\]
+Omit involutive products $g$. Replace every other $g$ by its
+representative $v$, and multiply the sign by $\eta(g)$.
+The matrix entry $R_{r,v}$ is the sum of the resulting signs at $v$.
+A zero entry does not authorize dropping the underlying labels.
+
+\begin{proposition}\label{prop:rank}
+$R$ has full column rank over $\QQ$. In particular, for each $v\in V$
+there are integers $D_{v,r}$ and $m_v>0$ such that
+\begin{equation}\label{eq:isolate}
+ \sum_r D_{v,r}R_{r,u}=m_v\one{u=v}\qquad(u\in V).
+\end{equation}
+\end{proposition}
+
+Here and below an empty $V$ needs no elimination. For a nonempty $V$
+one can prescribe the rows by greedily extending a basis in fixed order,
+solve for the unit vector, and clear denominators.
+We prove the rank assertion directly with the Jucys--Murphy sums
+\cite{Jucys,Murphy}.
+
+\subsection*{An adjacent-crossing proof}
+
+On functions $x:\Sn\to\QQ$ set
+\[
+ L_i x(g)=\sum_{j<i}x((i\,j)g),\quad R_i x(g)=\sum_{j<i}x(g(i\,j)),
+ \quad P_u x(g)=x(ug).
+\]
+Here $R_i$ denotes a right operator, as distinct from the matrix $R$.
+Call $x$ good if $x(g^{-1})=-x(g)$ and $L_i x=R_i x$ for all $i$.
+A rational vector in the kernel of the matrix extends to a good function:
+assign zero to involutions and $\eta(g)$ times the representative's value
+elsewhere. Indeed, the row equation at $(i,h)$ is exactly
+$(L_i x)(h)=(R_i x)(h)$. We prove that every good function vanishes.
+
+The $L_i$ commute. For $\ell<i$, conjugation by any $(\ell\,j)$ with
+$j<\ell$ permutes the summands of the $i$-th sum. Also each $L_i$
+commutes with each $R_j$ by associativity. Thus each $L_i$ preserves
+good functions: inversion exchanges the left and right sums, which
+coincide on such functions.
+
+For an adjacent swap $s=(i\,\,i{+}1)$ we have
+\begin{equation}\label{eq:slide}
+ L_k P_s=P_s L_{s(k)}+\big(\one{k=i+1}-\one{k=i}\big) I.
+\end{equation}
+Conjugate the transpositions in the $k$-th sum by $s$. For $k=i$ the
+new sum lacks the transposition $s$ of the $(i+1)$-st sum; for $k=i+1$
+it contains this extra transposition. Otherwise there is no change.
+Consequently $D=L_i-L_{i+1}$ satisfies
+$D P_s+P_s D=-2I$. It is self-adjoint for the standard dot product since
+the transpositions are involutions. If $Dz=0$, then
+\[
+ -2\langle z,z\rangle=\langle D P_s z,z\rangle
+ =\langle P_s z,Dz\rangle=0.
+\]
+Hence $D$ is injective and maps every invariant subspace onto itself.
+
+View a word $w$ in adjacent swaps also as its product. Induct on its
+length $m$ to show $x(w)=0$ for all good $x$ simultaneously, without
+assuming that the word is reduced. For the identity this follows from
+skewness. For any $j\ge0$ let $W_j$ be the span of $P_u x$ for words
+$u$ of length less than $j$ and good $x$. Applying \eqref{eq:slide} to
+a word $u$ of length $\ell$ gives
+\begin{equation}\label{eq:modshort}
+ L_k P_u x\equiv P_u L_{u(k)}x \pmod{W_\ell}.
+\end{equation}
+In fact $P_{u's}=P_sP_{u'}$; the extra term in \eqref{eq:slide} has
+word length $\ell-1$ and $P_s W_{\ell-1}\subseteq W_\ell$. This proves
+\eqref{eq:modshort} by induction on $\ell$, and shows that each $W_j$
+is $L_k$-invariant.
+
+All elements of $W_m$ vanish at the identity by induction on $m$.
+Evaluate \eqref{eq:modshort} there with $u=w$:
+\begin{equation}\label{eq:diag}
+ (L_{w(k)} x)(w)=(R_k x)(w)=(L_k x)(w).
+\end{equation}
+For $w\ne1$ choose $a$ least with $w(a)\ne a$, and put $b=w(a)$.
+Then $b>a$ and $w^{-1}(a)>a=w^{-1}(b)$. Reading the prefixes of the
+word, each new adjacent swap interchanges two adjacent entries of the
+one-line notation of the prefix product. The entries $a,b$ must reverse
+their relative order. At their first crossing write
+\[
+ w=u s v,\qquad s=(i\,\,i{+}1),\quad u(i)=a,\quad u(i+1)=b.
+\]
+Put $\ell=|u|$. The subspace $T=\{P_u x:x\text{ good}\}+W_\ell$ is
+invariant under each $L_k$ by \eqref{eq:modshort}. Every element of
+$W_\ell$ vanishes at the tail $s v$: adjoining a prefix of length
+less than $\ell$ makes a word of length less than $m$. Therefore for
+$y=P_u x+z\in T$, $z\in W_\ell$, equations \eqref{eq:modshort} and
+\eqref{eq:diag} give
+\[
+ (Dy)(s v)=((L_a-L_b)x)(w)=0.
+\]
+Since $D$ maps $T$ onto $T$, every element of $T$ vanishes there.
+In particular $(P_u x)(s v)=x(w)=0$. This completes the induction.
+Adjacent swaps generate $\Sn$, proving Proposition~\ref{prop:rank}.
+\hfill$\square$
+
+\section{Building the bijection}
+
+\subsection*{Pairing the rows}
+
+Suppose we have paired every $\act{g,q'}$ with $q'>q$. Fix $i\ge2$.
+Among all binomial choices in $B_i$, the maximum exponent and the common
+sign at this exponent are
+\[
+ b_i=\sum_{k>i}c_k+(i-2)c_i,\qquad (-1)^{n-i}.
+\]
+For each $j<i$ the maximum is obtained uniquely by choosing $-z_k$
+for $k>i$ and $z_i$ for $k<i$, $k\ne j$. For $j>i$ even the largest
+choice is lower by $c_j-c_i$. This uses the strict increase of the
+$c_k$, not independence of all monomials after specializing.
+
+For the row $(i,h)$ restrict the outside pairing of Section~3 to total
+product $h$ and total exponent $b_i+q$. A second pairing is available
+on the following disjoint parts.
+\begin{itemize}
+\item At any nonmaximal choice of exponent $b'<b_i$, the pair of factors
+has exponent $q'=q+b_i-b'>q$. Apply the induction pairing to that pair,
+leaving the position and binomial labels unchanged. When $q=3^n-1$
+this part is empty.
+\item At a maximal choice for which the product of the two supported
+factors is an involution, apply \eqref{eq:mirror} to those factors.
+\end{itemize}
+Both reverse signs and preserve the total product and exponent. Splice.
+The remaining terms are precisely the labels of $(i,h)$ in
+Section~\ref{sec:labels}, each carrying one object of $\act{v,q}$:
+before forces $g=(i\,j)h$ and after forces $g=h(i\,j)$.
+Use orientation \eqref{eq:mirror} with its sign adjustment. The common
+sign $(-1)^{n-i}$ does not matter. Thus each row now has a pairing on
+its labelled occurrences. In particular the descending induction only
+uses earlier grades, never the desired pairing at the current grade.
+
+\subsection*{Isolating one product}
+
+Fix $v\in V$. Take $|D_{v,r}|$ copies of each row pairing, reversing
+all signs on a copy if $D_{v,r}<0$. At each column $u$, match the
+negative labels to distinct positive labels, in fixed order, and match
+the \emph{same object} on each matched pair of labels. This step operates
+on labels alone. Equation~\eqref{eq:isolate} leaves $m_v$ positive labels
+at $v$ and no others. Splicing with the row pairings gives a bijection
+\begin{equation}\label{eq:clone}
+ [m_v]\times\act{v,q}^{+}\ \longleftrightarrow\
+ [m_v]\times\act{v,q}^{-}.
+\end{equation}
+The superscripts refer to the original object tags. The positive labels
+at $v$ carry both kinds of objects.
+
+\subsection*{Removing the copies}
+
+Forget the copy numbers on the endpoints of \eqref{eq:clone}, keeping
+all edges. The resulting bipartite multigraph is regular of positive
+degree $m_v$. For each subset of its positive vertices the incident edges
+end at at least as many negative vertices, by counting edges on both
+sides. This is Hall's condition~\cite{Hall}. We describe a deterministic
+matching so the inverse procedure makes the same choices.
+
+Starting from the input, discover its entire connected component by
+traversing \eqref{eq:clone} in both directions over all copy numbers.
+Process positive vertices in lexicographic order of the two image tuples
+and support masks. At each unmatched positive vertex find a shortest
+augmenting path, considering neighbors in copy order and using a
+first-in first-out queue. If none existed, every reached negative vertex
+would be matched to a distinct reached positive vertex other than the
+start, whereas all neighbors of the reached positive set are reached.
+This contradicts Hall's condition. Augment along that path. When all
+positive vertices are matched, regularity implies that every negative
+vertex is matched as well. Use the resulting matching edge, in either
+direction. The two ends discover the same component, and the rule
+for selecting the matching is independent of the starting vertex.
+
+For $g=v\inv\ne v$ use \eqref{eq:mirror} before and after the procedure
+at $v$, and for $g=g\inv$ use \eqref{eq:mirror} alone. This completes
+the descending induction. The chosen exponent fixes both marked sets
+by its ternary digits, proving Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{Example, cost and verification}\label{sec:example}
+
+For the example of Section~1, the target $v=(1\,2\,3\,4)$ is smaller than
+$v\inv$ and $q=1+3^3=28$. Take $i=3$ and $h=(1\,4)(2\,3)$. For $j=2$ both
+products are the involution $(1\,4)$, and are omitted. For $j=1$ the
+before product is $v\inv$ and the after product is $v$. Their oriented
+signs are both $-1$. Negating this single row therefore gives
+\eqref{eq:isolate} with $m_v=2$. In the reference implementation
+both copy edges of $((1\,2)_X,(2\,3\,4)_Y)$ end at copies of
+$((1\,2\,3)_X,(3\,4)_Y)$. Here is the trace of the after label.
+Each line is at the after position. $F$ lists the indices where the
+binomial choice is $-z_k$. For brevity a string in a subscript denotes
+the set of its digits. The sign shown is the object tag, not the total
+sign.
+\[
+\begin{array}{l|ccc|c|cc}
+ \text{operation}&j&F&q&\text{tag}&\sigma_X&\pi_Y\\ \hline
+ \text{start}&1&4&28&+&(1\,2)_{123}&(2\,3\,4)_{234}\\
+ \text{outside switch}&2&14&36&+&(1\,2)_{123}&(1\,4\,2)_{124}\\
+ \text{higher pairing}&2&14&36&-&(1\,2\,4)_{124}&(1\,2)_{123}\\
+ \text{outside switch}&1&4&28&-&(1\,2\,3)_{123}&(3\,4)_{234}
+\end{array}
+\]
+The total exponent is $64$ on every line. At exponent $q'=36$ the
+factor product $(1\,4)$ is its own inverse, so the higher pairing is
+just \eqref{eq:mirror}. The intermediate overlap is $\{1,2\}$, but the
+last line restores exactly $\{2,3\}$.
+
+\paragraph{Why sign preservation alone does not suffice.}
+For comparison, apply the earlier switch \cite[(5.2)]{Pur} with both
+supports equal to $[3]$ and inputs $\sigma=\tau=(1\,2\,3)$,
+$\sigma'=1$. In that paper's notation $Y=Y'=\varnothing$, so its
+auxiliary set $Y\cup Y'$ is empty, not our overlap. Its Lemma~5.1
+forces $\pi\tau=1$ and Lemma~5.2 gives $\xi=1$, hence
+$\widehat{\xi}=\tau^{-1}$. Its new first factor
+$\widehat{\xi}^{-1}(\sigma')^{-1}\widehat{\xi}^{-1}=\tau^2$ is even
+but no longer of type $(1,1,1)$. This agrees with the claims of that
+switch; the two prescribed types here demand more.
+
+\paragraph{Cost.}
+Let $t=|V|\le n!$. Each row has absolute sum at most $2(n-1)$.
+Choose $t$ independent rows and use cofactors, changing the common
+sign as necessary. By Hadamard's bound on this square matrix and its
+minors, $m_v$ and the absolute coefficients in \eqref{eq:isolate} can
+all be bounded by $(2(n-1))^t$ for $n\ge2$. Solving over $\QQ$ on the
+same rows and clearing reduced denominators gives no larger bound.
+There are fewer than $3n!$ supported permutations, by summing
+$n!/(n-j)!$ over the declared size $j$. Including the sign tag gives
+fewer than $18(n!)^2$ objects. The remaining labels range over the
+rows, copies, positions and subsets of flags. Their number is bounded
+by a product of the preceding bounds, powers of two, factorials and
+polynomials in $n$. Each alternating traversal is a simple path.
+With memoization of completed subproblems the enumeration of components
+and augmentations is polynomial in the total explicit state count.
+Ordinary rational elimination can be done with polynomially many bits
+in the matrix size, for instance by computing the cofactors by
+fraction-free elimination. This gives a deliberately loose upper bound
+$2^{O(n!\log(n+1))}$ bit operations for such an implementation.
+A component can exhaust a fiber.
+
+\clearpage
+\paragraph{Formal scope.}
+The accompanying Lean theorem
+\texttt{SupportedSwap.Mark.problem524} gives an equivalence for every
+$n,\theta,Z,\lambda,\mu$ in the full-union case. Its construction uses
+the full system with columns $g\in\Sn$
+and additional rows $x(h)+x(h^{-1})$. The latter rows use
+\eqref{eq:mirror} on two distinguishable occurrences, including when
+$h=h^{-1}$. Their kernel imposes exactly the skew condition of
+Proposition~\ref{prop:rank}. This is the uncompressed version of the
+argument. For the rank step over integers, invariance and injectivity
+suffice to place a positive multiple of any given vector in the image:
+pass to the rational span and clear denominators. The formal proof
+implements this by integer elimination. The encoding of a supported type is the pair consisting of the declared
+size and the multiset of nontrivial cycle lengths. Their sum subtracted
+from the declared size gives precisely the number of declared fixed points.
+The formal matching is required
+to use edges of the copy map, but is not required to use the same tie
+break as the executable algorithm.
+
+The Python reference map uses the compressed matrix. Exact checks cover
+all $110{,}787$ pairs of supported permutations on alphabets of size
+zero through five, of which $91{,}030$ have full union. These checks
+include the product, both sets, both restricted types and the inverse.
+The executable implementation and the cost bound are not themselves
+formalized.
+
+\paragraph{Disclosure.}
+AI assistance was used in developing the argument, writing the manuscript
+and formalization, and checking the construction.
+
+\begin{thebibliography}{9}
+\bibitem{GM}
+A.~M. Garsia and S.~C. Milne,
+\href{https://doi.org/10.1016/0097-3165(81)90062-5}{A Rogers--Ramanujan bijection},
+\emph{J. Combin. Theory Ser.~A} \textbf{31} (1981), 289--339.
+
+\bibitem{Hall}
+P.~Hall, \href{https://doi.org/10.1112/jlms/s1-10.37.26}{On representatives of subsets},
+\emph{J. London Math. Soc.} \textbf{10} (1935), 26--30.
+
+\bibitem{Jucys}
+A.~A. Jucys, \href{https://doi.org/10.1016/0034-4877(74)90019-6}{Symmetric
+polynomials and the center of the symmetric group ring},
+\emph{Rep. Math. Phys.} \textbf{5} (1974), 107--112.
+
+\bibitem{KP}
+S.~N. Karp and K.~Purbhoo, Universal Pl\"ucker coordinates for the
+Wronski map and positivity in real Schubert calculus,
+\emph{J. Amer. Math. Soc.}, in press,
+\href{https://doi.org/10.1090/jams/1087}{doi:10.1090/jams/1087}.
+Problem~5.24 and Theorem~5.23 are cited from
+\href{https://arxiv.org/pdf/2309.04645v2\#page=67}{arXiv:2309.04645v2, p.~67};
+see also pp.~41, 44 and 46 there.
+
+\bibitem{Murphy}
+G.~E. Murphy, \href{https://doi.org/10.1016/0021-8693(81)90205-2}{A new construction of
+Young's seminormal representation of the symmetric groups},
+\emph{J. Algebra} \textbf{69} (1981), 287--297.
+
+\bibitem{Pur}
+K.~Purbhoo,
+\href{https://doi.org/10.1112/plms.12560}{An identity in the Bethe subalgebra
+of $\mathbb C[\Sn]$},
+\emph{Proc. London Math. Soc.} (3) \textbf{127} (2023), 1247--1267.
+See \href{https://arxiv.org/pdf/2207.05743\#page=13}{arXiv:2207.05743, p.~13} for (5.2).
+\end{thebibliography}
+\end{document}

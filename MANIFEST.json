@@ -1,0 +1,277 @@
+{
+  "version": "1.0.0",
+  "scope": "Bijective proof of equation (5.16); not a new counting identity.",
+  "source_doi": "10.1090/jams/1087",
+  "source_reference": "Karp and Purbhoo, JAMS, in press. Problem 5.24 in arXiv:2309.04645v2, page 67.",
+  "kernel_target": "SupportedSwap.Mark.problem524",
+  "kernel_scope": "Every full-union instance with fixed product and prescribed overlap, using declared size and nontrivial cycle lengths. Deterministic code, complexity and arbitrary-union extension are not the final Lean theorem.",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "integrity": "SHA256SUMS also covers this manifest; the checksum file excludes only itself.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "role": "Exclude build products and disposable caches",
+      "bytes": 107,
+      "sha256": "f075b049412aa0f325643d373d601dd778ff0b3ef554f0cd7590822293565370"
+    },
+    {
+      "path": "AUDIT.md",
+      "role": "Source, quantifiers, cycle convention and proof interface",
+      "bytes": 7222,
+      "sha256": "10719e132c9f1a71cfc9dae34597e4700cd95de3098bc2d29215c3362691b5d1"
+    },
+    {
+      "path": "CITATION.cff",
+      "role": "Author and citation metadata",
+      "bytes": 351,
+      "sha256": "f76dd583998f44abe27300d3d07be6519a911e6ecb2607bc8f9eb75440b3e486"
+    },
+    {
+      "path": "LICENSE",
+      "role": "MIT license",
+      "bytes": 1072,
+      "sha256": "ac1e257415839837a85344e15c988655f5f98ff558aa2a8b4a8c6f5d26e0781c"
+    },
+    {
+      "path": "README.md",
+      "role": "Summary, worked example and reproduction instructions",
+      "bytes": 4788,
+      "sha256": "41ce350e860ec7b75687c51642d452d8e487e1378656086f34df5f6f55dce42b"
+    },
+    {
+      "path": "lean/Answer.lean",
+      "role": "Concrete inversion rows and the final bijection theorem",
+      "bytes": 5843,
+      "sha256": "7777bc7801f10aaf433437a027910da01cabf59502a4ee9b66b1b421f92cdc87"
+    },
+    {
+      "path": "lean/Assemble.lean",
+      "role": "Realize signed row combinations by switches",
+      "bytes": 6006,
+      "sha256": "ebf6e9ee1542dfe81f355d00abf2022072fbb88d024d7260835c8f0f7037c12a"
+    },
+    {
+      "path": "lean/Crossing.lean",
+      "role": "Adjacent-crossing cancellation argument",
+      "bytes": 8494,
+      "sha256": "a74b3066fa75cf9e995e3f84e7a73a70ee8864010c4d51522afd97c646e773f1"
+    },
+    {
+      "path": "lean/Descend.lean",
+      "role": "Induction through grades",
+      "bytes": 6560,
+      "sha256": "d873daec0f0496844c0aac8deb7606ed161cd268813c01c812226351a388c01e"
+    },
+    {
+      "path": "lean/Edges.lean",
+      "role": "Neighboring decorated edges and outside pairing",
+      "bytes": 7566,
+      "sha256": "e071d5235811267b45b04054f16d0dc3777e82bdfc293a64cb7699226f0ba504"
+    },
+    {
+      "path": "lean/Eliminate.lean",
+      "role": "Positive multiples by integer elimination",
+      "bytes": 5368,
+      "sha256": "7316eddfe5dbc5c03fcd5767a02148e5b6ca0800f351a371b3206024a3c31f6c"
+    },
+    {
+      "path": "lean/Incidence.lean",
+      "role": "Copy labels and unmatched occurrences",
+      "bytes": 4500,
+      "sha256": "3d0cc7b91b48bbd0f8ae9cecad364821fb29d4be7b4c19285d30d030105adeca"
+    },
+    {
+      "path": "lean/Local.lean",
+      "role": "Local transposition switch",
+      "bytes": 10111,
+      "sha256": "a047acd73c65fec204c614cf56c9cc101dd2100e3c8ed4f228262ed79c5edcd9"
+    },
+    {
+      "path": "lean/Matrix.lean",
+      "role": "Star and inversion rows on the full symmetric group",
+      "bytes": 2728,
+      "sha256": "34f461ea14ffb4d02708714f0df4b23955e0dda6f768f1c9213239de7c476869"
+    },
+    {
+      "path": "lean/Objects.lean",
+      "role": "Declared supports, types, product and ternary grades",
+      "bytes": 7649,
+      "sha256": "382a9c361ec20e2e2d3526200bc52aab23a3625d1c2f6dc93f05ab723fbc849e"
+    },
+    {
+      "path": "lean/Permute.lean",
+      "role": "Crossing argument specialized to finite permutations",
+      "bytes": 10707,
+      "sha256": "17406aaf3886fd9df0a01d04f20b9f8f9e464f73abb34b5c11b89537354da892"
+    },
+    {
+      "path": "lean/Placement.lean",
+      "role": "Realization of the star row with lower grades",
+      "bytes": 7708,
+      "sha256": "fa33e4be17a5f421405dad4a07c81961a8fc0d4f798361f0d91db6d390630b87"
+    },
+    {
+      "path": "lean/Surject.lean",
+      "role": "Rank test and integral separation framework",
+      "bytes": 4507,
+      "sha256": "0c30571a6530bb352227b516b8b929838006e915350667e33160d7edff0e377f"
+    },
+    {
+      "path": "lean/SwitchPath.lean",
+      "role": "Splicing of alternating paths",
+      "bytes": 7782,
+      "sha256": "06cc8b39e013533b6fad81f2415db463cb4031d8bb7243fe430954f2418d6264"
+    },
+    {
+      "path": "lean/Unclone.lean",
+      "role": "Edge-respecting Hall matching",
+      "bytes": 2348,
+      "sha256": "f178d5fbb739950d9583d5db2dc274000d03b16373f2a9ad9053e2ffadb045f9"
+    },
+    {
+      "path": "lean/Weighted.lean",
+      "role": "Extremal decorated costs",
+      "bytes": 5077,
+      "sha256": "7caefb5855177ce84fe4b628cc1ce4a03ac7306b3e08462963e41b43abf37ce4"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "role": "Exact nine dependency revisions",
+      "bytes": 3132,
+      "sha256": "dfba7ec1142a8ed56e011b91ffbbb6b5fd66bb7796adb9d273f9ec616e4ea23e"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "role": "Project configuration",
+      "bytes": 277,
+      "sha256": "1a67a402e8c78c35f763c6656b6644159489e45e9136d13ce06c8491ef767ed6"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "role": "Lean 4.33.1 toolchain",
+      "bytes": 25,
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+    },
+    {
+      "path": "paper/main.pdf",
+      "role": "Seven-page typeset preprint",
+      "bytes": 290338,
+      "sha256": "39febeadeee1ae2c1a8c749f3b707b4c2893543355a96f28888c3216e8f41118"
+    },
+    {
+      "path": "paper/main.tex",
+      "role": "Preprint source",
+      "bytes": 24492,
+      "sha256": "7ee061e1443c5939dc16cd11c5c0c7223e49b4373f1519ad6a30e5694103a10c"
+    },
+    {
+      "path": "review.log",
+      "role": "Recorded separate checks",
+      "bytes": 1012,
+      "sha256": "7d1d07a2b790963bc2178c770c83d9e84575241ea413c4c5ccef67af853ff77f"
+    },
+    {
+      "path": "review.py",
+      "role": "Separate multivariate, coefficient and reverse checks",
+      "bytes": 3760,
+      "sha256": "027ab39159780d495141e79f3b0a4cfb474e71e4556d34689da5c8f0c0373c7f"
+    },
+    {
+      "path": "verification/RESULTS.md",
+      "role": "Reproducibility record; exact coverage and limitations",
+      "bytes": 2932,
+      "sha256": "6b03ff21618f573bd3a05e427c5d98fa9f7a6ce6ecb9b664c413ee933a27391f"
+    },
+    {
+      "path": "verification/axioms.txt",
+      "role": "Sixty-nine dependency reports",
+      "bytes": 6297,
+      "sha256": "89cbf32437326df7432ecc4eadd7b25eb3472aaf54b41c8ec76ec86200f3ae7d"
+    },
+    {
+      "path": "verification/cert.log",
+      "role": "Recorded elimination checks",
+      "bytes": 166,
+      "sha256": "2f6c0f9cd3327a07d9955faf20fd7caea11c3fc40b7b0b0b30ff056a4df3f458"
+    },
+    {
+      "path": "verification/check.py",
+      "role": "Dependency transcript and Lean source checks",
+      "bytes": 1220,
+      "sha256": "babd3b5edbf77aeb147dad83fdfaba665ad16367e2691fcf79e8ccefba638deb"
+    },
+    {
+      "path": "verification/crossing.log",
+      "role": "Recorded crossing checks",
+      "bytes": 40,
+      "sha256": "5fe47ec4e5b756aae3d1b81dc93d8f16e4587496eeddfbe7e4004a2c3cc51cad"
+    },
+    {
+      "path": "verification/crossing.py",
+      "role": "Group algebra identities and crossing tests",
+      "bytes": 2110,
+      "sha256": "2915253c43e936fe3b5281ce183c84fda6ebda488e625133526cf38748cf540b"
+    },
+    {
+      "path": "verification/exact.log",
+      "role": "Recorded direct checks",
+      "bytes": 1312,
+      "sha256": "dedeadf76f35e44abf36745399f663b18c9c43292881ec9631aaa4266c676819"
+    },
+    {
+      "path": "verification/exact5.log",
+      "role": "Recorded five-letter enumeration",
+      "bytes": 199,
+      "sha256": "b5f07e2871ebb7a84acab1ec5f7da0a0b5484743ecafd337b9d75c082221de52"
+    },
+    {
+      "path": "verification/example.log",
+      "role": "Recorded worked example",
+      "bytes": 403,
+      "sha256": "44dcec9dd56373527f32aeb54c866f87db5663a0d38d5858e6e7eac71bab74ef"
+    },
+    {
+      "path": "verification/example.py",
+      "role": "Two labelled paths in the example and prior-map comparison",
+      "bytes": 2110,
+      "sha256": "5b8754178ab3b0995da2da59d74dd37b8baf35ae1ef82edd924b6564aea992cd"
+    },
+    {
+      "path": "verification/jucys.py",
+      "role": "Rational elimination and integer certificates",
+      "bytes": 2156,
+      "sha256": "d986604dd07a6aa1e53776432e49669f0fcc2a74631fc839104415a548137632"
+    },
+    {
+      "path": "verification/replay.sh",
+      "role": "Clean sequential Lean replay",
+      "bytes": 1059,
+      "sha256": "031cdbe56ebb6ff35964f088fe41857c97286758920e7876d6baae17d4c9e8bd"
+    },
+    {
+      "path": "verification/swap.py",
+      "role": "Reference maps, labelled paths and matching",
+      "bytes": 5410,
+      "sha256": "fbb68fd032e72a606779f9c2e58152f6375a286639e99cdfe8f7251dd9a9a7b4"
+    },
+    {
+      "path": "verification/test.sh",
+      "role": "Exact checks and transcript comparison",
+      "bytes": 615,
+      "sha256": "57765d2907a4078e66ff2a09e48b82270924c5a97fb1ab63abd83a03c6457f1c"
+    },
+    {
+      "path": "verification/verify.py",
+      "role": "All pairs through four letters and selected larger examples",
+      "bytes": 1566,
+      "sha256": "b1c03bffc874faccee54192b0343ec62bce1e8d17a221393ec363822d820001a"
+    },
+    {
+      "path": "verification/verify5.py",
+      "role": "All supported pairs on five letters",
+      "bytes": 688,
+      "sha256": "f46663f941439728c8c27412fc6e09b487179ca640de86cee97175271e58568d"
+    }
+  ]
+}

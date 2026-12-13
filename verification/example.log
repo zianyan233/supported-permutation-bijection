@@ -1,0 +1,10 @@
+start B 1 4 28 - 1423:234 2134:123
+switch B 2 14 36 - 2431:124 2134:123
+pair B 2 14 36 + 2134:123 4132:124
+switch B 1 4 28 + 1243:234 3124:123
+start A 1 4 28 + 2134:123 1342:234
+switch A 2 14 36 + 2134:123 4132:124
+pair A 2 14 36 - 2431:124 2134:123
+switch A 1 4 28 - 2314:123 1243:234
+PASS: both copies and the selected matching edge.
+PASS: the earlier sign-preserving switch is not a two-type switch.

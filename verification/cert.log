@@ -1,0 +1,5 @@
+2 0 Counter() max_rows 0
+3 1 Counter({2: 1}) max_rows 1
+4 7 Counter({2: 7}) max_rows 1
+5 47 Counter({2: 47}) max_rows 12
+6 322 Counter({2: 190, 4: 132}) max_rows 128

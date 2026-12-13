@@ -1,0 +1,16 @@
+pairs 0 1 1 {}
+pairs 1 4 3 {}
+switch 2 40 Counter({(False, True): 40})
+weights 2 0
+pairs 2 25 18 {}
+switch 3 768 Counter({(False, True): 672, (False, False): 48, (True, False): 48})
+weights 3 1
+pairs 3 256 192 {'lines': 232, 'local_moves': 576, 'components': 58, 'max_vertices': 2, 'max_copies': 2, 'higher': 56}
+switch 4 12480 Counter({(False, True): 10176, (False, False): 1152, (True, False): 1152})
+weights 4 7
+pairs 4 4225 3336 {'lines': 8696, 'local_moves': 24896, 'components': 2174, 'max_vertices': 2, 'max_copies': 2, 'higher': 3192, 'involution': 416}
+switch 5 208640 Counter({(False, True): 166400, (False, False): 21120, (True, False): 21120})
+weights 5 47
+pairs 5 1000 831 {'lines': 56124, 'local_moves': 156496, 'components': 5848, 'max_vertices': 6, 'max_copies': 2, 'higher': 19352, 'involution': 2304, 'joins': 32308}
+weights 6 322
+pairs 6 35 28 {'lines': 66416, 'local_moves': 180960, 'components': 6162, 'max_vertices': 8, 'max_copies': 4, 'higher': 20704, 'involution': 2664, 'joins': 40824}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use the preprint, its formalization, or the verification scripts, please cite this work."
+type: software
+title: "A bijective proof for marked permutation factorizations"
+authors:
+  - family-names: "Wang"
+    given-names: "Yuanhongde"
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: "1.0.0"
+license: MIT
